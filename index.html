@@ -107,9 +107,7 @@ overflow-x:hidden;
 }
 
 
-/*/==========================
-ROOT COLORS
-==========================*/
+/* ROOT COLORS */
 
 :root{
 
@@ -128,9 +126,7 @@ ROOT COLORS
 }
 
 
-/*/==========================
-SCROLLBAR
-==========================*/
+/* SCROLLBAR */
 
 ::-webkit-scrollbar{
 
@@ -159,9 +155,7 @@ background:#22d3ee;
 }
 
 
-/*/==========================
-BODY BACKGROUND
-==========================*/
+/* BODY BACKGROUND */
 
 body{
 
@@ -176,9 +170,7 @@ radial-gradient(circle at bottom right,#2563eb22,transparent 35%),
 }
 
 
-/*/==========================
-ANIMATED GRID
-==========================*/
+/* ANIMATED GRID */
 
 .grid-bg{
 
@@ -223,9 +215,7 @@ transform:translateY(50px);
 }
 
 
-/*/==========================
-GLOW EFFECT
-==========================*/
+/* GLOW EFFECT */
 
 .glow{
 
@@ -266,9 +256,7 @@ transform:translate(500px,300px);
 
 
 
-/*/==========================
-SCROLL BAR TOP
-==========================*/
+/* SCROLL BAR TOP */
 
 #progress{
 
@@ -289,11 +277,9 @@ z-index:9999;
 }
 
 
-/*/==========================
-UTILITY
-==========================*/
+/* UTILITY */
 
-.container{
+.site-container{
 
 width:min(1300px,92%);
 
@@ -359,6 +345,63 @@ box-shadow:0 20px 50px rgba(6,182,212,.25);
 
 }
 
+
+
+/* Responsive layout: preserve the existing dark/cyan visual identity. */
+.site-container { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+img { max-width: 100%; }
+.hero-layout { min-width: 0; }
+.hero-layout > div { min-width: 0; }
+.hero-photo { display:flex; justify-content:center; }
+.hero-photo-frame { width: min(100%, 420px); aspect-ratio: 1 / 1; height:auto; }
+.hero-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; }
+.hero-actions { display:flex; flex-wrap:wrap; gap:16px; }
+.hero-actions a { display:inline-flex; align-items:center; justify-content:center; text-align:center; }
+.hero-social { display:flex; flex-wrap:wrap; align-items:center; gap:24px; }
+.stats-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.stats-grid > * { min-width:0; }
+
+@media (min-width: 1024px) {
+  #home { min-height: 680px; padding-top: 130px; }
+  .hero-layout { grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr); gap:64px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #home { padding-top:120px; }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 767px) {
+  body { overflow-x:hidden; }
+  nav#navbar .site-container { width:calc(100% - 32px); padding-top:14px; padding-bottom:14px; }
+  nav#navbar h1 { font-size:1.35rem; line-height:1.25; }
+  nav#navbar p { font-size:.58rem; letter-spacing:4px; }
+  #home { display:block; padding:116px 0 38px; min-height:0; }
+  .site-container { width:calc(100% - 32px); }
+  .hero-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:32px; }
+  .hero-layout h1 { font-size:clamp(2.35rem, 9vw, 3.4rem); line-height:1.12; letter-spacing:-.03em; }
+  .hero-layout h2 { font-size:1.15rem; margin-top:18px; }
+  .hero-layout p { margin-top:22px; font-size:.94rem; line-height:1.8; }
+  .hero-actions { margin-top:28px; gap:12px; }
+  .hero-actions a { flex:1 1 145px; min-height:48px; padding:12px 16px; font-size:.9rem; white-space:normal; }
+  .hero-social { margin-top:28px; gap:22px; font-size:1.65rem; }
+  .hero-photo { width:100%; }
+  .hero-photo-frame { width:min(76vw, 300px); }
+  .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .stats-grid .card { padding:20px 10px; border-radius:18px; }
+  .stats-grid .card h2 { font-size:clamp(1.8rem, 7vw, 2.35rem); }
+  .stats-grid .card p { font-size:.82rem; line-height:1.5; }
+  section { padding:48px 0; }
+  .title { font-size:clamp(1.8rem, 7vw, 2.5rem); line-height:1.2; }
+  .subtitle { font-size:.95rem; line-height:1.75; padding-inline:8px; }
+  .card { padding:22px; }
+}
+@media (max-width: 380px) {
+  .site-container { width:calc(100% - 24px); }
+  .hero-actions a { flex-basis:100%; }
+  .hero-photo-frame { width:min(82vw, 270px); }
+  .stats-grid { gap:10px; }
+  .stats-grid .card { padding:16px 8px; }
+}
+
 </style>
 
 </head>
@@ -387,7 +430,7 @@ NAVIGATION BAR
 <nav id="navbar"
 class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
 
-<div class="container flex justify-between items-center py-5">
+<div class="site-container flex justify-between items-center py-5">
 
 <div>
 
@@ -443,7 +486,7 @@ HERO SECTION
 <section id="home"
 class="flex items-center pt-24 pb-10">
   
-<div class="container grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+<div class="site-container hero-layout grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
 
 <div>
 
@@ -484,7 +527,7 @@ Currently looking for opportunities in IT Support, Help Desk, Desktop Engineerin
 
 </p>
 
-<div class="flex flex-wrap gap-5 mt-12">
+<div class="hero-actions flex flex-wrap gap-5 mt-12">
 
 <a href="#contact"
 
@@ -506,7 +549,7 @@ View Projects
 
 
 
-<div class="flex gap-6 mt-14 text-3xl">
+<div class="hero-social flex gap-6 mt-14 text-3xl">
 
 <a href="https://github.com/officialnishanth">
 
@@ -570,9 +613,9 @@ class="absolute inset-0 border-[12px] border-cyan-500/20 rounded-full animate-pu
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
-<div class="grid md:grid-cols-4 gap-8">
+<div class="stats-grid grid md:grid-cols-4 gap-8">
 
 <div class="card text-center">
 
@@ -649,7 +692,7 @@ ABOUT ME
 
 <section id="about">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 About Me
@@ -725,7 +768,7 @@ MISSION & VISION
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -785,7 +828,7 @@ CAREER JOURNEY
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -879,7 +922,7 @@ PERSONAL STRENGTHS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -948,7 +991,7 @@ TECHNICAL SKILLS
 
 <section id="skills">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Technical Skills
@@ -1134,7 +1177,7 @@ LANGUAGES
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -1197,7 +1240,7 @@ EXPERIENCE
 
 <section id="experience">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Professional Experience
@@ -1279,7 +1322,7 @@ EDUCATION
 
 <section id="education">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Education
@@ -1382,7 +1425,7 @@ CERTIFICATIONS
 
 <section id="certificates">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Certifications
@@ -1454,7 +1497,7 @@ ACHIEVEMENTS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Achievements
@@ -1537,7 +1580,7 @@ FEATURED PROJECTS
 
 <section id="projects">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Featured Projects
@@ -1720,7 +1763,7 @@ TECHNOLOGIES
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Technologies I Use
@@ -1763,7 +1806,7 @@ SERVICES
 
 <section id="services">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Services
@@ -1871,7 +1914,7 @@ PROFESSIONAL VALUES
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Professional Values
@@ -1911,7 +1954,7 @@ PROFESSIONAL STATISTICS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Professional Statistics
@@ -1951,7 +1994,7 @@ TESTIMONIALS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Testimonials
@@ -1995,7 +2038,7 @@ FAQ
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Frequently Asked Questions
@@ -2041,7 +2084,7 @@ AWARDS & RECOGNITION
 
 <section id="awards">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Awards & Recognition
@@ -2109,7 +2152,7 @@ LAB EXPERIENCE
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 Technical Laboratory Experience
@@ -2199,7 +2242,7 @@ CAREER GOALS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -2233,7 +2276,7 @@ INTERESTS
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 
@@ -2289,7 +2332,7 @@ DOWNLOAD RESUME
 
 <section>
 
-<div class="container">
+<div class="site-container">
 
 <div class="card text-center">
 
@@ -2340,7 +2383,7 @@ GITHUB SHOWCASE
 
 <section id="github">
 
-<div class="container">
+<div class="site-container">
 
 <h2 class="title">
 GitHub & Open Source
